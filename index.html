@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>HTML + CSS</title>
+    <link rel="stylesheet" href="styles.css" />
+    div 
+    <script>
+      let ws = new WebSocket("wss://td-socket-server-eef72efd752a.herokuapp.com:443");
+
+      ws.addEventListener("open", (event) => {
+        console.log("websocket opened");
+      });
+
+      ws.addEventListener("message", (message) => {
+        console.log(message);
+
+        data = message["data"];
+
+        if (data == "ping") {
+          console.log("ping");
+        } else {
+          data = JSON.parse(data);
+          if ("color" in data) {
+            console.log(data["color"]);
+            document.body.style.backgroundColor = data["color"];
+          }
+          if ("text" in data) {
+            document.body.innerHTML = data["text"];
+          }
+        }
+      });
+
+      ws.addEventListener("error", (error) => {
+        console.error("websocket closed");
+      });
+
+      ws.addEventListener("close", (event) => {
+        console.log("websocket closed");
+      });
+
+    
+    
+    </script>
+  </head>
+  <body>
+  </body>
+  
+
+  
+</html>
